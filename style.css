@@ -48,4 +48,11 @@
  .hero-art-label{font-size:35px}
  .hero-foot{left:4vw;right:4vw}
  .hero-foot span{display:none}
+}.brand-tagline {
+  display: block;
+  color: #D6B15F;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+  text-transform: none;
 }
