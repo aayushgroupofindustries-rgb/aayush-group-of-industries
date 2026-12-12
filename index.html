@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Official website of AAYUSH GROUP OF INDUSTRIES. Together for a better Tomorrow.">
+<meta name="theme-color" content="#090909">
+<title>AAYUSH GROUP OF INDUSTRIES | Together for a better Tomorrow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="AAYUSH GROUP OF INDUSTRIES home"><span class="brand-mark">A</span><span>AAYUSH GROUP OF INDUSTRIES<small>TOGETHER FOR A BETTER TOMORROW</small></span></a>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
+  <nav id="main-nav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#industries">Industries</a><a href="#leadership">Leadership</a><a href="#updates">Updates</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions"><a class="nav-cta" href="#contact">Get in touch ↗</a></div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">A GROUP BUILT ON TRUST · VISION · PROGRESS</p>
+    <p class="hero-tag">Together for a better Tomorrow.</p>
+    <h1>Building ideas.<br><em>Creating a better future.</em></h1>
+    <p class="hero-copy">Welcome to AAYUSH GROUP OF INDUSTRIES — a growing business group focused on responsible growth, meaningful partnerships and lasting value.</p>
+    <div class="hero-buttons"><a class="gold-btn" href="#about">Discover our group ↗</a><a class="outline-btn" href="#industries">Explore industries</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="glow-ring"></div><div class="hero-art-label">AAYUSH<span>GROUP OF INDUSTRIES</span></div></div>
+  <div class="hero-foot">AAYUSH GROUP OF INDUSTRIES <span>VISION · INTEGRITY · EXCELLENCE</span></div>
+</section>
+<section class="section intro" id="about">
+  <div><p class="eyebrow">01 / ABOUT US</p><h2>Driven by purpose.<br><em>Defined by progress.</em></h2></div>
+  <div class="intro-copy"><p class="lead">Together for a better Tomorrow.</p><p class="lead">AAYUSH GROUP OF INDUSTRIES is driven by a belief in responsible growth, strong partnerships and lasting value.</p><p>We aim to build meaningful opportunities through quality, trust and a forward-looking approach. Explore our business areas, meet our leadership team and connect with us to learn more.</p><a class="outline-btn" href="#contact">Connect with us ↗</a></div>
+</section>
+<section class="section" id="industries">
+  <div class="section-head"><div><p class="eyebrow">02 / OUR BUSINESS</p><h2>Our <em>Industries</em></h2></div><p>Discover the business verticals and initiatives that make up our group.</p></div>
+  <div class="card-grid" id="industry-list"><article class="business-card"><span>✦</span><h3>Our business divisions</h3><p>Industry information will be published here by the website administrator.</p></article></div>
+</section>
+<section class="statement"><p class="eyebrow">OUR PROMISE</p><h2>Progress with purpose.<br><em>Growth with responsibility.</em></h2><p>Together for a better Tomorrow.</p></section>
+<section class="section" id="leadership">
+  <div class="section-head"><div><p class="eyebrow">03 / PEOPLE</p><h2>Our <em>Leadership</em></h2></div><p>Meet the people guiding our vision and operations.</p></div>
+  <div class="team-grid" id="team-list">
+    <article class="team-card"><span class="team-initial">D</span><h3>Divyansh Acharya</h3><p>Managing Director</p></article>
+    <article class="team-card"><span class="team-initial">J</span><h3>Jyostna Uike</h3><p>Head of Department</p></article>
+    <article class="team-card"><span class="team-initial">R</span><h3>Rushikesh Masurkar</h3><p>Chief Executive Officer</p></article>
+  </div>
+</section>
+<section class="section" id="updates">
+  <div class="section-head"><div><p class="eyebrow">04 / THE LATEST</p><h2>News & <em>Updates</em></h2></div><p>Announcements and updates from AAYUSH GROUP OF INDUSTRIES.</p></div>
+  <div class="news-list" id="news-list"><p class="hint">Company announcements will appear here.</p></div>
+</section>
+<section class="section contact" id="contact">
+  <div><p class="eyebrow">05 / CONTACT</p><h2>Let’s build<br><em>something meaningful.</em></h2><p class="contact-copy">Have a business enquiry, partnership idea or question? Send us a message and our team will get back to you.</p><div id="contact-details" class="contact-details"><p>aayushgroupofindustries@gmail.com</p></div></div>
+  <form class="enquiry" id="enquiry-form">
+    <label>Your name<input name="name" required maxlength="120" placeholder="Enter your full name"></label>
+    <label>Email address<input name="email" type="email" required maxlength="200" placeholder="name@example.com"></label>
+    <label>Phone number<input name="phone" maxlength="40" placeholder="Optional"></label>
+    <label>Your message<textarea name="message" rows="5" required maxlength="3000" placeholder="How can we help?"></textarea></label>
+    <button class="gold-btn" type="submit">Submit enquiry ↗</button><p id="form-status" class="hint" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+<footer><span>© <span id="year"></span> AAYUSH GROUP OF INDUSTRIES. All rights reserved.</span><span>Together for a better Tomorrow.</span><a href="admin.html">Admin Login ↗</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+const menu=document.getElementById('menu-toggle'),nav=document.getElementById('main-nav');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('nav-open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');menu.setAttribute('aria-expanded','false');}));
+</script>
+</body></html>
