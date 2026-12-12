@@ -16,8 +16,49 @@ async function refresh(which){if(!db)return;const map={profile:"site_profile",in
  target.querySelectorAll(".delete-btn").forEach(b=>b.onclick=async()=>{if(confirm("Delete this item?")){await db.from(table).delete().eq("id",b.dataset.id);refresh(which);}});
 }
 
-async function employeeAction(body){const {data:{session}}=await db.auth.getSession();if(!session)throw new Error("Please sign in again.");const {data,error}=await db.functions.invoke("employee-admin",{body,headers:{Authorization:"Bearer "+session.access_token}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
-$("#employee-form").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));status("employee-status","Creating employee…");try{const out=await employeeAction({action:"create",full_name:f.full_name,mobile:f.mobile,password:f.password});status("employee-status",out.message||"Employee created. Share the temporary password securely.");e.target.reset();await refreshEmployees();}catch(err){status("employee-status",err.message||"Could not create employee.");}};
-async function refreshEmployees(){const target=$("#employees-admin");if(!target)return;target.textContent="Loading employees…";try{const out=await employeeAction({action:"list"});const rows=out.employees||[];target.innerHTML=rows.map(x=>`<article class="managed-item"><div><b>${esc(x.full_name)}</b><p>${esc(x.mobile)} · ${x.active?"Active":"Inactive"} · ${x.must_change_password?"Password change pending":"Password updated"}</p></div><div class="item-actions"><button class="edit-btn" data-employee-action="reset" data-id="${esc(x.id)}">Reset password</button><button class="delete-btn" data-employee-action="toggle" data-active="${x.active}" data-id="${esc(x.id)}">${x.active?"Deactivate":"Activate"}</button></div></article>`).join("")||"No employees added yet.";target.querySelectorAll("[data-employee-action]").forEach(b=>b.onclick=async()=>{let payload={action:b.dataset.employeeAction,employee_id:b.dataset.id};if(payload.action==="reset"){const pw=prompt("Enter a new temporary password (minimum 8 characters):");if(!pw)return;if(pw.length<8){alert("Password must be at least 8 characters.");return;}payload.password=pw;}else{payload.active=b.dataset.active!=="true";}try{await employeeAction(payload);await refreshEmployees();}catch(err){alert(err.message||"Action failed.");}});}catch(err){target.textContent=err.message||"Employee list unavailable.";}}
+async function employeeAction(body){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session)throw new Error("Please sign in again.");
+ const {data,error}=await db.functions.invoke("employee-access",{
+   body,
+   headers:{Authorization:"Bearer "+session.access_token}
+ });
+ if(error)throw new Error(error.message||"Employee function request failed.");
+ if(data?.error)throw new Error(data.error);
+ return data;
+}
+$("#employee-form").onsubmit=async e=>{
+ e.preventDefault();
+ const f=Object.fromEntries(new FormData(e.target));
+ const mobile=String(f.mobile||"").replace(/\\D/g,"");
+ if(!/^[6-9][0-9]{9}$/.test(mobile)){status("employee-status","Enter a valid 10-digit Indian mobile number.");return;}
+ if(String(f.password||"").length<8){status("employee-status","Password must contain at least 8 characters.");return;}
+ const btn=e.target.querySelector('button[type="submit"],button:not([type])');
+ if(btn)btn.disabled=true;
+ status("employee-status","Saving employee details…");
+ try{
+   const {data:existing,error:findError}=await db.from("employees").select("id").eq("phone",mobile).maybeSingle();
+   if(findError)throw findError;
+   if(existing)throw new Error("This mobile number is already registered.");
+   const {data:emp,error:insertError}=await db.from("employees")
+     .insert({full_name:String(f.full_name).trim(),phone:mobile,is_active:true})
+     .select("id").single();
+   if(insertError)throw insertError;
+   status("employee-status","Creating secure login…");
+   const out=await employeeAction({op:"provision",employee_id:emp.id,password:f.password});
+   status("employee-status",out.message||"Employee login created. Share the temporary password securely.");
+   e.target.reset();
+   await refreshEmployees();
+ }catch(err){
+   status("employee-status",err.message||"Could not create employee.");
+ }finally{if(btn)btn.disabled=false;}
+};
+async function refreshEmployees(){
+ const target=$("#employees-admin");if(!target||!db)return;
+ target.textContent="Loading employees…";
+ const {data,error}=await db.from("employees").select("id,full_name,phone,is_active,auth_user_id").order("created_at",{ascending:false});
+ if(error){target.textContent="Employee list unavailable: "+error.message;return;}
+ target.innerHTML=(data||[]).map(x=>`<article class="managed-item"><div><b>${esc(x.full_name)}</b><p>${esc(x.phone)} · ${x.is_active?"Active":"Inactive"} · ${x.auth_user_id?"Login created":"Login not created"}</p></div></article>`).join("")||"No employees added yet.";
+}
 
 init();
